@@ -139,10 +139,10 @@
     gimp
     #logo-ls
     mpv
-    #hfsprogs
     filezilla
     direnv
     inetutils
+    unzip
     dynamic-wallpaper
     papers
     #zen-browser
