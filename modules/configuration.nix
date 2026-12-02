@@ -9,6 +9,15 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.channel.enable = false;
 
+  system.autoUpgrade = {
+    enable = true;
+    flake = "git+https://github.com/jcorbalanm/nixos-config#${config.networking.hostName}";
+    flags = [ "--impure" ];
+    dates = "Sun 04:00";
+    randomizedDelaySec = "45min";
+    persistent = true;
+  };
+
   home-manager.useGlobalPkgs = true;
   home-manager.extraSpecialArgs = { inherit laptop; };
 
