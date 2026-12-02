@@ -21,6 +21,7 @@
     fastfetch
     keepassxc
     lazygit
+    gh
     vesktop
     spotify
     spotify-tray
