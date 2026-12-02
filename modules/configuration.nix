@@ -7,6 +7,7 @@
 
 {
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.channel.enable = false;
 
   home-manager.useGlobalPkgs = true;
   home-manager.extraSpecialArgs = { inherit laptop; };
@@ -101,7 +102,7 @@
     gnomeExtensions.vitals
     gnomeExtensions.gtk4-desktop-icons-ng-ding
     gnomeExtensions.gsconnect
-    gnomeExtensions.sound-output-device-chooser
+    gnomeExtensions.quick-sound-switcher
     gnomeExtensions.blur-my-shell
     gnomeExtensions.luminus-desktop
     #gnomeExtensions.logo-widget

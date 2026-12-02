@@ -37,7 +37,7 @@
     chromium
     #gnome-pomodoro
     gnomeExtensions.caffeine
-    gnomeExtensions.wiggle
+    gnomeExtensions.wiggly
     gnomeExtensions.top-bar-organizer
     gnomeExtensions.just-perfection
     gnomeExtensions.tiling-shell
