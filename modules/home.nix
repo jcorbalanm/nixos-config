@@ -48,8 +48,6 @@
     pay-respects
     starship
     # ----------------------
-    # TFG; LATEX
-    texlive.combined.scheme-full
     inkscape
     podman-desktop
     squeezelite
