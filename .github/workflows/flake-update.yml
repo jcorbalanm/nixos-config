@@ -1,0 +1,114 @@
+name: Auto-update flake inputs
+
+on:
+  schedule:
+    - cron: "0 6 * * 1" # every Monday at 06:00 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-26.04
+    outputs:
+      changed: ${{ steps.diff.outputs.changed }}
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v6
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Update flake.lock
+        run: nix flake update
+
+      - name: Check for changes
+        id: diff
+        run: |
+          if git diff --quiet -- flake.lock; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Push updated lockfile to flake-update branch
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git checkout -b flake-update
+          git commit -am "$(cat <<'EOF'
+          Update flake.lock
+
+          Co-Authored-By: Claude <noreply@anthropic.com>
+          EOF
+          )"
+          git push --force origin flake-update
+
+  build:
+    needs: update
+    if: needs.update.outputs.changed == 'true'
+    runs-on: ubuntu-26.04
+    strategy:
+      matrix:
+        host:
+          - nixos-portatil
+          - nixos-pc
+    steps:
+      - name: Checkout flake-update
+        uses: actions/checkout@v6
+        with:
+          ref: flake-update
+
+      - name: Install Nix
+        uses: DeterminateSystems/nix-installer-action@main
+
+      - name: Drop in CI-only hardware-configuration.nix stub
+        run: sudo mkdir -p /etc/nixos && sudo cp ci/hardware-configuration.stub.nix /etc/nixos/hardware-configuration.nix
+
+      - name: Build ${{ matrix.host }} system closure
+        run: nix build ".#nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel" -L --impure
+
+  merge:
+    needs: [update, build]
+    if: needs.update.outputs.changed == 'true' && needs.build.result == 'success'
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v6
+        with:
+          ref: master
+          fetch-depth: 0
+
+      - name: Fast-forward merge flake-update and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git merge --ff-only origin/flake-update
+          git push origin master
+          git push origin --delete flake-update
+
+  open-pr-on-failure:
+    needs: [update, build]
+    if: needs.update.outputs.changed == 'true' && needs.build.result == 'failure'
+    runs-on: ubuntu-26.04
+    steps:
+      - name: Checkout master
+        uses: actions/checkout@v6
+        with:
+          ref: master
+
+      - name: Open PR for manual review
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh pr create \
+            --base master \
+            --head flake-update \
+            --title "flake.lock update (build failed, needs review)" \
+            --body "Weekly \`nix flake update\` broke the build for at least one host. Check the failed run before merging."
