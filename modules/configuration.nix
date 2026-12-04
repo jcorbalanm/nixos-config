@@ -12,7 +12,6 @@
   system.autoUpgrade = {
     enable = true;
     flake = "git+https://github.com/jcorbalanm/nixos-config#${config.networking.hostName}";
-    flags = [ "--impure" ];
     dates = "Sun 04:00";
     randomizedDelaySec = "45min";
     persistent = true;

@@ -69,7 +69,7 @@ jobs:
         uses: DeterminateSystems/nix-installer-action@main
 
       - name: Build ${{ matrix.host }} system closure
-        run: nix build ".#nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel" -L --impure
+        run: nix build ".#nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel" -L
 
   merge:
     needs: [update, build]
