@@ -1,4 +1,4 @@
-{ pkgs, ... }: {
+{ pkgs, inputs, ... }: {
   imports = [
     ./dconf.nix
   ];
@@ -13,8 +13,7 @@
   };
 
   home.packages = with pkgs; [
-    (builtins.getFlake "github:0xc000022070/zen-browser-flake").packages."${stdenv.hostPlatform.system}".beta
-    #inputs.zen-browser.packages."${system}".default # beta
+    inputs.zen-browser.packages.${stdenv.hostPlatform.system}.beta
     eza
     firefox
     tree
