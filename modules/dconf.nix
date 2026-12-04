@@ -678,8 +678,8 @@ with lib.hm.gvariant;
     };
 
     "org/gnome/shell/extensions/vitals" = {
-      hot-sensors = [ "_processor_usage_" "_memory_usage_" "_system_uptime_" "_temperature_k10temp_tctl_" "_battery_time_left_" ]
-        ++ lib.optional laptop "_battery_time_left";
+      hot-sensors = [ "_processor_usage_" "_memory_usage_" "_system_uptime_" "_temperature_k10temp_tctl_" ]
+        ++ lib.optional laptop "_battery_time_left_";
       show-battery = true;
     };
     "org/gnome/shell/weather" = {
