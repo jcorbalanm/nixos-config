@@ -21,8 +21,5 @@ jobs:
       - name: Install Nix
         uses: DeterminateSystems/nix-installer-action@main
 
-      - name: Drop in CI-only hardware-configuration.nix stub
-        run: sudo mkdir -p /etc/nixos && sudo cp ci/hardware-configuration.stub.nix /etc/nixos/hardware-configuration.nix
-
       - name: Build ${{ matrix.host }} system closure
         run: nix build ".#nixosConfigurations.${{ matrix.host }}.config.system.build.toplevel" -L --impure
