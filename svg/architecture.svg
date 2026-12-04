@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 360" width="1440" height="360" font-family="ui-sans-serif, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <title>nixos-config architecture</title>
+  <style>
+    .bg      { fill: #ffffff; }
+    .title   { fill: #1f2328; font-size: 15px; font-weight: 600; }
+    .sub     { fill: #59636e; font-size: 12.5px; }
+    .mono    { font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace; }
+    .small   { font-size: 11.5px; }
+    .label   { fill: #59636e; font-size: 11.5px; }
+    .edge    { stroke: #8c959f; stroke-width: 1.6; fill: none; }
+    .dash    { stroke-dasharray: 6 4; }
+    .head    { fill: #8c959f; }
+    .input   { fill: #f6f8fa; stroke: #d0d7de; }
+    .flake   { fill: #ddf4ff; stroke: #54aeff; }
+    .host    { fill: #fbefff; stroke: #c297ff; }
+    .mod     { fill: #dafbe1; stroke: #4ac26b; }
+    .tag     { fill: #ffffff; stroke: #d0d7de; }
+    .lane    { fill: #59636e; font-size: 11px; letter-spacing: 1.5px; font-weight: 600; }
+    .edge:not(.dash) { stroke-dasharray: 6 4; animation: flow 0.7s linear infinite; }
+    @keyframes flow { to { stroke-dashoffset: -10; } }
+    @media (prefers-reduced-motion: reduce) { .edge:not(.dash) { animation: none; stroke-dasharray: none; } }
+    @media (prefers-color-scheme: dark) {
+      .bg    { fill: #0d1117; }
+      .title { fill: #e6edf3; }
+      .sub, .label, .lane { fill: #9198a1; }
+      .edge  { stroke: #656c76; }
+      .head  { fill: #656c76; }
+      .input { fill: #151b23; stroke: #3d444d; }
+      .flake { fill: #0c2d4b; stroke: #1f6feb; }
+      .host  { fill: #2a1745; stroke: #8957e5; }
+      .mod   { fill: #0f2e1b; stroke: #2ea043; }
+      .tag   { fill: #0d1117; stroke: #3d444d; }
+    }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="0" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path class="head" d="M0,0 L10,5 L0,10 z"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" width="1440" height="360" rx="12"/>
+
+  <!-- column labels -->
+  <text class="lane" x="120"  y="36" text-anchor="middle">INPUTS</text>
+  <text class="lane" x="370"  y="36" text-anchor="middle">FLAKE</text>
+  <text class="lane" x="670"  y="36" text-anchor="middle">HOSTS</text>
+  <text class="lane" x="990"  y="36" text-anchor="middle">SYSTEM</text>
+  <text class="lane" x="1290" y="36" text-anchor="middle">USER</text>
+
+  <!-- ===== Inputs ===== -->
+  <rect class="input" x="30" y="100" width="180" height="64" rx="8" stroke-width="1.2"/>
+  <text class="title mono" x="120" y="127" text-anchor="middle">nixpkgs</text>
+  <text class="sub" x="120" y="148" text-anchor="middle">nixos-26.11</text>
+
+  <rect class="input" x="30" y="220" width="180" height="76" rx="8" stroke-width="1.2"/>
+  <text class="title mono" x="120" y="247" text-anchor="middle">home-manager</text>
+  <text class="sub" x="120" y="267" text-anchor="middle">release-26.11</text>
+  <text class="sub" x="120" y="284" text-anchor="middle">follows nixpkgs</text>
+
+  <!-- ===== Flake ===== -->
+  <rect class="flake" x="270" y="150" width="200" height="90" rx="8" stroke-width="1.4"/>
+  <text class="title mono" x="370" y="178" text-anchor="middle">flake.nix</text>
+  <text class="sub mono small" x="370" y="202" text-anchor="middle">mkHost = hostname:</text>
+  <text class="sub mono small" x="370" y="220" text-anchor="middle">nixosSystem { … }</text>
+
+  <path class="edge" d="M210,132 L229,132 Q235,132 235,138 L235,174 Q235,180 241,180 L260,180" marker-end="url(#arrow)"/>
+  <path class="edge" d="M210,258 L229,258 Q235,258 235,252 L235,216 Q235,210 241,210 L260,210" marker-end="url(#arrow)"/>
+
+  <!-- ===== Hosts ===== -->
+  <rect class="host" x="530" y="70" width="280" height="100" rx="8" stroke-width="1.4"/>
+  <text class="title mono" x="670" y="96" text-anchor="middle">nixos-portatil</text>
+  <text class="sub mono small" x="670" y="116" text-anchor="middle">hosts/portatil · laptop = true</text>
+  <text class="sub mono small" x="670" y="142" text-anchor="middle">./hardware-configuration.nix</text>
+  <text class="label" x="670" y="158" text-anchor="middle">(tracked in repo)</text>
+
+  <rect class="host" x="530" y="220" width="280" height="100" rx="8" stroke-width="1.4"/>
+  <text class="title mono" x="670" y="246" text-anchor="middle">nixos-pc</text>
+  <text class="sub mono small" x="670" y="266" text-anchor="middle">hosts/pc · laptop = false</text>
+  <text class="sub mono small" x="670" y="292" text-anchor="middle">./hardware-configuration.nix</text>
+  <text class="label" x="670" y="308" text-anchor="middle">(tracked in repo)</text>
+
+  <path class="edge" d="M470,185 L489,185 Q495,185 495,179 L495,126 Q495,120 501,120 L520,120" marker-end="url(#arrow)"/>
+  <path class="edge" d="M470,205 L489,205 Q495,205 495,211 L495,264 Q495,270 501,270 L520,270" marker-end="url(#arrow)"/>
+
+  <!-- ===== System module ===== -->
+  <rect class="mod" x="860" y="127" width="260" height="96" rx="8" stroke-width="1.4"/>
+  <text class="title mono" x="990" y="155" text-anchor="middle">modules/configuration.nix</text>
+  <text class="sub" x="990" y="177" text-anchor="middle">boot · locale · GNOME · apps</text>
+  <text class="sub" x="990" y="194" text-anchor="middle">libvirt · Docker · Syncthing</text>
+  <text class="sub" x="990" y="211" text-anchor="middle">Tailscale · SSH · autoUpgrade</text>
+
+  <path class="edge" d="M810,120 L824,120 Q830,120 830,126 L830,154 Q830,160 836,160 L850,160" marker-end="url(#arrow)"/>
+  <path class="edge" d="M810,270 L824,270 Q830,270 830,264 L830,196 Q830,190 836,190 L850,190" marker-end="url(#arrow)"/>
+
+  <!-- ===== User modules ===== -->
+  <rect class="mod" x="1170" y="60" width="240" height="112" rx="8" stroke-width="1.4"/>
+  <text class="title mono" x="1290" y="88" text-anchor="middle">modules/home.nix</text>
+  <text class="sub mono small" x="1290" y="108" text-anchor="middle">home-manager.users.jcorbalan</text>
+  <text class="sub" x="1290" y="134" text-anchor="middle">user apps · zsh · git (signed)</text>
+  <text class="sub" x="1290" y="152" text-anchor="middle">VSCodium · squeezelite</text>
+
+  <rect class="mod" x="1170" y="250" width="240" height="80" rx="8" stroke-width="1.4"/>
+  <text class="title mono" x="1290" y="278" text-anchor="middle">modules/dconf.nix</text>
+  <text class="sub" x="1290" y="299" text-anchor="middle">GNOME &amp; app settings</text>
+  <text class="sub" x="1290" y="316" text-anchor="middle">generated with dconf2nix</text>
+
+  <path class="edge" d="M1120,145 L1134,145 Q1140,145 1140,139 L1140,122 Q1140,116 1146,116 L1160,116" marker-end="url(#arrow)"/>
+
+  <path class="edge" d="M1290,172 L1290,240" marker-end="url(#arrow)"/>
+  <text class="label" x="1300" y="214">imports</text>
+
+  <!-- laptop arg flow -->
+  <path class="edge" d="M990,223 L990,300 Q990,315 1005,315 L1160,315" marker-end="url(#arrow)"/>
+  <rect class="tag" x="910" y="262" width="160" height="38" rx="8" stroke-width="1"/>
+  <text class="label mono" x="990" y="277" text-anchor="middle">laptop</text>
+  <text class="label mono" x="990" y="292" text-anchor="middle">via extraSpecialArgs</text>
+</svg>
