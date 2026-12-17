@@ -129,7 +129,6 @@
     dbeaver-bin
     #python3
     distrobox
-    macchanger
     vlc
     podman-compose
     obs-studio
@@ -151,7 +150,7 @@
     obsidian
     gnupg
     nix-output-monitor
-  ];
+  ] ++ lib.optional laptop macchanger;
 
   programs.gnupg.agent = {
     enable = true;
