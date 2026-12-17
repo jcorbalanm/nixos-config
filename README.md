@@ -76,13 +76,11 @@ nix build .#nixosConfigurations.nixos-pc.config.system.build.toplevel
 
 ### Shell aliases
 
-Defined in `modules/home.nix`; they `cd` into the repo, `git pull`, and pipe the output through `nom` (nix-output-monitor):
+Defined in `modules/home.nix`; `update` `cd`s into the repo, runs `git pull`, and pipes the output through `nom` (nix-output-monitor):
 
 | Alias     | Does                                                      |
 | --------- | --------------------------------------------------------- |
 | `update`  | `sudo nixos-rebuild switch --flake .#$HOST`               |
-| `upgrade` | Same, with `--upgrade`                                    |
-| `rebuild` | Same as `update`, without `sudo`                          |
 
 Updating flake inputs is normally left to CI (see below), but can be done by hand with `nix flake update`.
 
