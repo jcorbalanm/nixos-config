@@ -23,7 +23,6 @@
   #boot.loader.grub.enable = true;
 
   boot.loader.efi.canTouchEfiVariables = true;
-  # boot.kernelParams = ["amdgpu.backlight=0"];
   boot.kernelPackages = pkgs.linuxPackages;
   #boot.kernelPackages = pkgs.linuxPackages_zen;
 
