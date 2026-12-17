@@ -72,7 +72,6 @@
     bront_fonts
   ]  ++ builtins.filter lib.attrsets.isDerivation (builtins.attrValues pkgs.nerd-fonts);
 
-
   programs.zsh.enable = true;
   users.users.jcorbalan = {
     isNormalUser = true;
@@ -211,9 +210,4 @@
 
   system.stateVersion = "24.05";
 
-  systemd.tmpfiles.rules = [
-    "L+ /etc/nixos/flake.nix - - - - /home/jcorbalan/Repositorios/mios/nixos-config/flake.nix"
-  ];
-
 }
-

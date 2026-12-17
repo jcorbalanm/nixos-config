@@ -84,7 +84,7 @@
     shellAliases = {
       ls = "eza --icons";
       ll = "/run/current-system/sw/bin/ls -l";
-      update = "cd /home/jcorbalan/Repositorios/mios/nixos-config && git pull && (setopt pipefail; sudo -v && sudo nixos-rebuild switch --flake .#$HOST |& nom)";
+      update = "sudo -v && (setopt pipefail; sudo nixos-rebuild switch --refresh --flake github:jcorbalanm/nixos-config#$HOST |& nom)";
     };
     history.size = 10000;
   };

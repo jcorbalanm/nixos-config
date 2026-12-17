@@ -63,7 +63,17 @@ Exported with [dconf2nix](https://github.com/nix-community/dconf2nix). Includes 
 
 ## Usage
 
-Rebuild the current machine:
+The machines build straight from GitHub, so a local clone is optional: it's only needed to edit the config, and it can live anywhere.
+
+Apply the latest `master` from GitHub (what the `update` alias does):
+
+```sh
+sudo nixos-rebuild switch --refresh --flake github:jcorbalanm/nixos-config#$HOST
+```
+
+`--refresh` skips Nix's cached copy of the repo, so you always get the newest commit.
+
+To try local, unpushed changes, run this from your clone instead:
 
 ```sh
 sudo nixos-rebuild switch --flake .#$HOST
@@ -75,20 +85,25 @@ Or build a specific host without switching:
 nix build .#nixosConfigurations.nixos-pc.config.system.build.toplevel
 ```
 
+The usual flow is: edit in a clone, commit, push. Both machines pick the change up on their next `update` or Saturday auto-upgrade.
+
 ### Shell aliases
 
-Defined in `modules/home.nix`; `update` `cd`s into the repo, runs `git pull`, and pipes the output through `nom` (nix-output-monitor):
+| Alias                          | Where           | Does                                                                     |
+| ------------------------------ | --------------- | ------------------------------------------------------------------------ |
+| `update`                       | both            | Rebuild from GitHub `master` (command above), output piped through `nom` |
+| `change-mac` / `restore-mac`   | laptop          | Randomise / restore the Wi-Fi MAC address with `macchanger`              |
+| `enable-battery-conservation`  | laptop          | Cap charging (Lenovo conservation mode) via `ideapad_acpi` sysfs         |
+| `disable-battery-conservation` | laptop          | Charge to 100%                                                           |
 
-| Alias     | Does                                                      |
-| --------- | --------------------------------------------------------- |
-| `update`  | `sudo nixos-rebuild switch --flake .#$HOST`               |
+Shared aliases are in `modules/home.nix`, laptop ones in `modules/laptop.nix`.
 
 Updating flake inputs is normally left to CI (see below), but can be done by hand with `nix flake update`.
 
 ### Installing on a new machine
 
 1. Install NixOS normally.
-2. Clone this repo to `~/Repositorios/mios/nixos-config` (the aliases and a tmpfiles rule that symlinks `/etc/nixos/flake.nix` expect this path).
+2. Clone this repo.
 3. Create `hosts/<name>/`, copy `/etc/nixos/hardware-configuration.nix` into it, and add a `default.nix` that imports `./hardware-configuration.nix` and `../../modules/configuration.nix` (plus `../../modules/laptop.nix` on a laptop), and sets `networking.hostName`.
 4. Register it in `flake.nix` with `mkHost`, and add it to both CI matrices.
 5. `git add` the new files (flakes only see tracked files), then `sudo nixos-rebuild switch --flake .#<hostname>`.
