@@ -12,14 +12,14 @@ Flake-based NixOS + Home Manager configuration for my two machines: a laptop and
 
 ## Hosts
 
-| Flake output     | Directory         | `laptop` |
-| ---------------- | ----------------- | -------- |
-| `nixos-portatil` | `hosts/portatil/` | `true`   |
-| `nixos-pc`       | `hosts/pc/`       | `false`  |
+| Flake output     | Directory         | Imports `laptop.nix` |
+| ---------------- | ----------------- | -------------------- |
+| `nixos-portatil` | `hosts/portatil/` | yes                  |
+| `nixos-pc`       | `hosts/pc/`       | no                   |
 
 Each host directory holds its own `hardware-configuration.nix`, tracked in the repo, so the flake is self-contained and evaluates in pure mode (no `--impure`).
 
-Each host sets `networking.hostName` and a `laptop` module argument, which is passed down to Home Manager (`extraSpecialArgs`) so modules can switch on laptop-only settings (for example, the battery sensor in the Vitals extension).
+Each host sets `networking.hostName`. Laptop-only features (packages, aliases, the Vitals battery sensor) live in `modules/laptop.nix`, which only `hosts/portatil` imports; shared files have no per-host conditionals.
 
 ## Layout
 
@@ -28,12 +28,13 @@ Each host sets `networking.hostName` and a `laptop` module argument, which is pa
 ├── flake.nix                  # inputs + mkHost helper, one nixosConfiguration per host
 ├── flake.lock
 ├── hosts/
-│   ├── pc/                    # desktop: hostname, laptop = false, hardware config
-│   └── portatil/              # laptop: hostname, laptop = true, hardware config (NVIDIA PRIME)
+│   ├── pc/                    # desktop: hostname, hardware config
+│   └── portatil/              # laptop: hostname, laptop.nix, hardware config (NVIDIA PRIME)
 ├── modules/
 │   ├── configuration.nix      # shared system config (boot, locale, GNOME, packages, services)
 │   ├── home.nix               # Home Manager: user packages, zsh, git, VSCodium, user services
-│   └── dconf.nix              # GNOME/app settings, generated with dconf2nix
+│   ├── dconf.nix              # GNOME/app settings, generated with dconf2nix
+│   └── laptop.nix             # laptop-only: macchanger, MAC and battery aliases, Vitals battery sensor
 └── .github/workflows/
     ├── validate.yml           # build every host on push/PR to master
     └── flake-update.yml       # weekly flake.lock update with auto-merge
@@ -88,7 +89,7 @@ Updating flake inputs is normally left to CI (see below), but can be done by han
 
 1. Install NixOS normally.
 2. Clone this repo to `~/Repositorios/mios/nixos-config` (the aliases and a tmpfiles rule that symlinks `/etc/nixos/flake.nix` expect this path).
-3. Create `hosts/<name>/`, copy `/etc/nixos/hardware-configuration.nix` into it, and add a `default.nix` that imports `./hardware-configuration.nix` and `../../modules/configuration.nix`, and sets `networking.hostName` and `_module.args.laptop`.
+3. Create `hosts/<name>/`, copy `/etc/nixos/hardware-configuration.nix` into it, and add a `default.nix` that imports `./hardware-configuration.nix` and `../../modules/configuration.nix` (plus `../../modules/laptop.nix` on a laptop), and sets `networking.hostName`.
 4. Register it in `flake.nix` with `mkHost`, and add it to both CI matrices.
 5. `git add` the new files (flakes only see tracked files), then `sudo nixos-rebuild switch --flake .#<hostname>`.
 

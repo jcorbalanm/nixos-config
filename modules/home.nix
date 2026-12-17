@@ -1,4 +1,4 @@
-{ lib, pkgs, inputs, laptop, ... }: {
+{ pkgs, inputs, ... }: {
   imports = [
     ./dconf.nix
   ];
@@ -85,11 +85,6 @@
       ls = "eza --icons";
       ll = "/run/current-system/sw/bin/ls -l";
       update = "cd /home/jcorbalan/Repositorios/mios/nixos-config && git pull && (setopt pipefail; sudo -v && sudo nixos-rebuild switch --flake .#$HOST |& nom)";
-    } // lib.optionalAttrs laptop {
-      change-mac = "sudo bash -c 'sudo tailscale down; systemctl stop NetworkManager; macchanger -r wlp4s0; sudo systemctl start NetworkManager'";
-      restore-mac = "sudo bash -c 'sudo tailscale down; systemctl stop NetworkManager; macchanger -p wlp4s0; sudo systemctl start NetworkManager'";
-      disable-battery-conservation = "sudo /home/jcorbalan/lenovo-legion5-15arh05-scripts/BatteryConservation/disable_battery_conservation.sh";
-      enable-battery-conservation = "sudo /home/jcorbalan/lenovo-legion5-15arh05-scripts/BatteryConservation/enable_battery_conservation.sh";
     };
     history.size = 10000;
   };

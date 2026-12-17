@@ -3,7 +3,7 @@
 # your system. Help is available in the configuration.nix(5) man page, on
 # https://search.nixos.org/options and in the NixOS manual (`nixos-help`).
 
-{ config, lib, pkgs, laptop, inputs, ... }:
+{ config, lib, pkgs, inputs, ... }:
 
 {
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -17,7 +17,7 @@
   };
 
   home-manager.useGlobalPkgs = true;
-  home-manager.extraSpecialArgs = { inherit laptop inputs; };
+  home-manager.extraSpecialArgs = { inherit inputs; };
 
   boot.loader.systemd-boot.enable = true;
   #boot.loader.grub.enable = true;
@@ -150,7 +150,7 @@
     obsidian
     gnupg
     nix-output-monitor
-  ] ++ lib.optional laptop macchanger;
+  ];
 
   programs.gnupg.agent = {
     enable = true;
