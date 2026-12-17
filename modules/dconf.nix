@@ -656,6 +656,7 @@ with lib.hm.gvariant;
     "org/gnome/shell/extensions/just-perfection" = {
       calendar = false;
       clock-menu = true;
+      clock-menu-position = 0;
       max-displayed-search-results = 0;
       panel-in-overview = true;
       power-icon = true;
@@ -680,6 +681,7 @@ with lib.hm.gvariant;
     "org/gnome/shell/extensions/vitals" = {
       hot-sensors = [ "_processor_usage_" "_memory_usage_" "_system_uptime_" "_temperature_k10temp_tctl_" ]
         ++ lib.optional laptop "_battery_time_left_";
+      position-in-panel = 0;
       show-battery = true;
     };
     "org/gnome/shell/weather" = {
