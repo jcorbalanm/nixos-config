@@ -213,7 +213,7 @@
   system.stateVersion = "24.05";
 
   systemd.tmpfiles.rules = [
-    "L+ /etc/nixos/flake.nix - - - - /home/jcorbalan/Repositorios/nixos-config/flake.nix"
+    "L+ /etc/nixos/flake.nix - - - - /home/jcorbalan/Repositorios/mios/nixos-config/flake.nix"
   ];
 
 }

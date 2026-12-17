@@ -89,7 +89,7 @@ Updating flake inputs is normally left to CI (see below), but can be done by han
 ### Installing on a new machine
 
 1. Install NixOS normally.
-2. Clone this repo to `~/Repositorios/nixos-config` (the aliases and a tmpfiles rule that symlinks `/etc/nixos/flake.nix` expect this path).
+2. Clone this repo to `~/Repositorios/mios/nixos-config` (the aliases and a tmpfiles rule that symlinks `/etc/nixos/flake.nix` expect this path).
 3. Create `hosts/<name>/`, copy `/etc/nixos/hardware-configuration.nix` into it, and add a `default.nix` that imports `./hardware-configuration.nix` and `../../modules/configuration.nix`, and sets `networking.hostName` and `_module.args.laptop`.
 4. Register it in `flake.nix` with `mkHost`, and add it to both CI matrices.
 5. `git add` the new files (flakes only see tracked files), then `sudo nixos-rebuild switch --flake .#<hostname>`.
